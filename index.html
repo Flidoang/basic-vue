@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>Formulit Biodata Peserta</h1>
+        <form action="">
+            <label>Nama Lengkap</label> <br />
+            <input type="text" v-model="name" /> <br /><br />
+            <label>Umur</label> <br />
+            <input type="number" v-model="age" /> <br /><br />
+            <label>Asal Kota</label> <br />
+            <select v-model="city">
+                <option value="1">Bandung</option>
+                <option value="2">Jakarta</option>
+                <option value="3">Yogyakarta</option>
+                <option value="4">Bali</option>
+            </select>
+            <br />
+            <br />
+            <label>Jenis Kelamin</label> <br />
+            <input type="radio" v-model="gender" value="1" />Pria <br />
+            <input type="radio" v-model="gender" value="2" />Wanita <br />
+            <br />
+            <label>Alamat</label> <br />
+            <textarea v-model="addres" cols="30" rows="10"></textarea> <br /><br />
+
+            <input type="submit" value="kirim" />
+        </form>
+        <br />
+        <hr>
+
+        <button type="button" @click="output = !output">{{output ? "Hide" : "Show"}} Outout</button>
+
+        <div v-show="output">
+            <p>Nama saya adalah {{ name }}</p>
+            <p>Umur saya masih {{age}}</p>
+            <p>
+                Kota kelahiran saya adalah : {{ city == 1 ? "Bandung" : city == 2 ? "Jakarta" : city == 3 ? "Yogyakarta"
+                :
+                city == 4 ? "Bali" : "Belum di pilih" }}
+            </p>
+            <p v-if="gender == 1">
+                Saya berjenis kelamin Laki Laki
+                <i class="fa fa-male" aria-hidden="true"></i>
+            </p>
+            <p v-else-if="gender == 2">
+                Saya berjenis kelamin Perempuan
+                <i class="fa fa-female" aria-hidden="true"></i>
+            </p>
+            <p v-else>Belum memilih jenis kelamin</p>
+            <p>Saya tinggal di alamat {{addres}}</p>
+        </div>
+
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const name = ref("");
+                const age = ref(0);
+                const city = ref("");
+                const gender = ref("");
+                const addres = ref("");
+                const output = ref(false);
+                return {
+                    name,
+                    age,
+                    city,
+                    gender,
+                    addres,
+                    output,
+                };
+            },
+        }).mount("#app");
+    </script>
+</body>
+
+</html>
