@@ -10,76 +10,168 @@
 </head>
 
 <body>
-    <div id="app">
-        <h1>Formulit Biodata Peserta</h1>
-        <form action="">
-            <label>Nama Lengkap</label> <br />
-            <input type="text" v-model="name" /> <br /><br />
-            <label>Umur</label> <br />
-            <input type="number" v-model="age" /> <br /><br />
-            <label>Asal Kota</label> <br />
-            <select v-model="city">
-                <option value="1">Bandung</option>
-                <option value="2">Jakarta</option>
-                <option value="3">Yogyakarta</option>
-                <option value="4">Bali</option>
-            </select>
-            <br />
-            <br />
-            <label>Jenis Kelamin</label> <br />
-            <input type="radio" v-model="gender" value="1" />Pria <br />
-            <input type="radio" v-model="gender" value="2" />Wanita <br />
-            <br />
-            <label>Alamat</label> <br />
-            <textarea v-model="addres" cols="30" rows="10"></textarea> <br /><br />
+    <div id="app" class="container">
+        <div class="row">
+            <div class="col">
+                <h1>Biodata Peserta</h1>
+                <form @submit.prevent="onSubmit">
+                    <label>Nama Lengkap</label> <br />
+                    <input type="text" v-model="data.name" /> <br /><br />
+                    <label>Umur</label> <br />
+                    <input type="number" v-model="data.age" /> <br /><br />
+                    <label>Asal Kota</label> <br />
+                    <select v-model="data.city">
+                        <option value="1">Bandung</option>
+                        <option value="2">Jakarta</option>
+                        <option value="3">Yogyakarta</option>
+                        <option value="4">Bali</option>
+                    </select>
+                    <br />
+                    <br />
+                    <label>Jenis Kelamin</label> <br />
+                    <input type="radio" v-model="data.gender" value="1" />Pria <br />
+                    <input type="radio" v-model="data.gender" value="2" />Wanita <br />
+                    <br />
+                    <label>Alamat</label> <br />
+                    <textarea v-model="data.addres" cols="30" rows="10"></textarea> <br /><br />
 
-            <input type="submit" value="kirim" />
-        </form>
-        <br />
-        <hr>
+                    <input type="submit" value="kirim" />
+                </form>
+                <br />
+            </div>
+            <div class="col">
+                <button type="button" @click="output = !output">{{output ? "Hide" : "Show"}} Outout</button>
 
-        <button type="button" @click="output = !output">{{output ? "Hide" : "Show"}} Outout</button>
+                <div v-show="output">
+                    <p>Nama saya adalah {{ data.name }}</p>
+                    <p>Umur saya masih {{ data.age }}</p>
+                    <p>
+                        Kota kelahiran saya adalah : {{ data.city == 1 ? "Bandung" : data.city == 2 ? "Jakarta" :
+                        data.city == 3
+                        ? "Yogyakarta"
+                        :
+                        data.city == 4 ? "Bali" : "Belum di pilih" }}
+                    </p>
+                    <p v-if="data.gender == 1">
+                        Saya berjenis kelamin Laki Laki
+                        <i class="fa fa-male" aria-hidden="true"></i>
+                    </p>
+                    <p v-else-if="data.gender == 2">
+                        Saya berjenis kelamin Perempuan
+                        <i class="fa fa-female" aria-hidden="true"></i>
+                    </p>
+                    <p v-else>Belum memilih jenis kelamin</p>
+                    <p>Saya tinggal di alamat {{ data.addres }}</p>
+                </div>
 
-        <div v-show="output">
-            <p>Nama saya adalah {{ name }}</p>
-            <p>Umur saya masih {{age}}</p>
-            <p>
-                Kota kelahiran saya adalah : {{ city == 1 ? "Bandung" : city == 2 ? "Jakarta" : city == 3 ? "Yogyakarta"
-                :
-                city == 4 ? "Bali" : "Belum di pilih" }}
-            </p>
-            <p v-if="gender == 1">
-                Saya berjenis kelamin Laki Laki
-                <i class="fa fa-male" aria-hidden="true"></i>
-            </p>
-            <p v-else-if="gender == 2">
-                Saya berjenis kelamin Perempuan
-                <i class="fa fa-female" aria-hidden="true"></i>
-            </p>
-            <p v-else>Belum memilih jenis kelamin</p>
-            <p>Saya tinggal di alamat {{addres}}</p>
+                <table>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Umur</th>
+                        <th>Kelahiran</th>
+                        <th>Jenis Kelamin</th>
+                        <th>Alamat</th>
+                        <th>Aksi</th>
+                    </tr>
+                    <tr v-for="(item, index) in dataArray" :key="index">
+                        <td>{{index + 1}}</td>
+                        <td>{{item.name}}</td>
+                        <td>{{item.age}}</td>
+                        <td>{{item.city}}</td>
+                        <td>{{item.gender}}</td>
+                        <td>{{item.addres}}</td>
+                        <td>Tombol</td>
+                    </tr>
+                </table>
+            </div>
         </div>
-
     </div>
 
+    <style>
+        .container {
+            padding: 50px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 20px 40px;
+        }
+
+        .col {
+            background-color: aliceblue;
+            padding: 10px;
+            margin: 10px 0px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid grey;
+        }
+    </style>
+
     <script>
-        const { createApp, ref } = Vue;
+        const { createApp, ref, reactive } = Vue;
 
         createApp({
             setup() {
+                const data = reactive({
+                    name: "",
+                    age: 0,
+                    city: "",
+                    gender: "",
+                    gender: "",
+                    addres: ""
+                });
                 const name = ref("");
                 const age = ref(0);
                 const city = ref("");
                 const gender = ref("");
                 const addres = ref("");
                 const output = ref(false);
+                const dataArray = ref([
+                    {
+                        name: "Rafli Hendarsyah",
+                        age: 23,
+                        city: 1,
+                        gender: 1,
+                        addres: "Jln. Moch Toha",
+                    },
+                    {
+                        name: "Puja Rochmansyah",
+                        age: 22,
+                        city: 1,
+                        gender: 2,
+                        addres: "Jln. Moch Toha",
+                    },
+                    {
+                        name: "Jihan",
+                        age: 17,
+                        city: 4,
+                        gender: 2,
+                        addres: "Jln. Moch Toha",
+                    }
+                ]);
+
+                const onSubmit = () => {
+                    dataArray.value = data;
+                    console.log(dataArray.value);
+                };
+
                 return {
-                    name,
-                    age,
-                    city,
-                    gender,
-                    addres,
+                    data,
                     output,
+                    onSubmit,
+                    dataArray
                 };
             },
         }).mount("#app");
