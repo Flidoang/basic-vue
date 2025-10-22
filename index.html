@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Belajar Basic Vue</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
@@ -40,17 +40,12 @@
                 <br />
             </div>
             <div class="col">
-                <button type="button" @click="output = !output">{{output ? "Hide" : "Show"}} Outout</button>
+                <button type="button" @click="output = !output">{{output ? "Hide" : "Show"}} Output</button>
 
                 <div v-show="output">
                     <p>Nama saya adalah {{ data.name }}</p>
                     <p>Umur saya masih {{ data.age }}</p>
-                    <p>
-                        Kota kelahiran saya adalah : {{ data.city == 1 ? "Bandung" : data.city == 2 ? "Jakarta" :
-                        data.city == 3
-                        ? "Yogyakarta"
-                        :
-                        data.city == 4 ? "Bali" : "Belum di pilih" }}
+                    <p>Kota kelahiran saya adalah {{ data.city == 1 ? "Bandung" : data.city == 2 ? "Jakarta" : data.city == 3 ? "Yogyakarta" : data.city == 4 ? "Bali" : "Belum di pilih" }}
                     </p>
                     <p v-if="data.gender == 1">
                         Saya berjenis kelamin Laki Laki
@@ -74,16 +69,23 @@
                         <th>Alamat</th>
                         <th>Aksi</th>
                     </tr>
-                    <tr v-for="(item, index) in dataArray" :key="index">
+                    <tr v-for="(item, index) in dataArray">
                         <td>{{index + 1}}</td>
                         <td>{{item.name}}</td>
                         <td>{{item.age}}</td>
                         <td>{{item.city}}</td>
-                        <td>{{item.gender}}</td>
+                        <td>{{dataGender(item)}}</td>
                         <td>{{item.addres}}</td>
                         <td>Tombol</td>
                     </tr>
                 </table>
+
+                <h4>
+                    Jumlah Peserta {{dataArray.length}}
+                </h4>
+                <h5>
+                    Peserta bernilai {{dataGanjilGenap}}
+                </h5>
             </div>
         </div>
     </div>
@@ -120,7 +122,7 @@
     </style>
 
     <script>
-        const { createApp, ref, reactive } = Vue;
+        const { createApp, ref, reactive, computed } = Vue;
 
         createApp({
             setup() {
@@ -128,7 +130,6 @@
                     name: "",
                     age: 0,
                     city: "",
-                    gender: "",
                     gender: "",
                     addres: ""
                 });
@@ -144,34 +145,66 @@
                         age: 23,
                         city: 1,
                         gender: 1,
-                        addres: "Jln. Moch Toha",
+                        addres: "Jl. Moch Toha",
                     },
                     {
                         name: "Puja Rochmansyah",
                         age: 22,
                         city: 1,
                         gender: 2,
-                        addres: "Jln. Moch Toha",
+                        addres: "Jl. Moch Toha",
                     },
                     {
-                        name: "Jihan",
+                        name: "Jhon Doe",
                         age: 17,
                         city: 4,
                         gender: 2,
-                        addres: "Jln. Moch Toha",
+                        addres: "Jl. Jakarta",
                     }
                 ]);
 
                 const onSubmit = () => {
-                    dataArray.value = data;
-                    console.log(dataArray.value);
+                    dataArray.value.push({
+                        name: data.name,
+                        age: data.age,
+                        city: data.city,
+                        gender: data.gender,
+                        addres: data.addres,
+                    });
+                    clearInput();
+                };
+
+                const clearInput = () => {
+                    data.name = "";
+                    data.age = 0;
+                    data.city = "";
+                    data.gender = "";
+                    data.addres = "";
+                }
+
+                const dataGanjilGenap = computed(() => {
+                    if (dataArray.value.length % 2 == 0){
+                        return "Genap";
+                    }else {
+                        return "Ganjil";
+                    }
+                });
+
+                const dataGender = (item) => {
+                    if(item.gender == 1){
+                        return "Male";
+                    } else {
+                        return "Female";
+                    }
                 };
 
                 return {
                     data,
                     output,
                     onSubmit,
-                    dataArray
+                    dataArray,
+                    dataGanjilGenap,
+                    dataGender,
                 };
             },
         }).mount("#app");
