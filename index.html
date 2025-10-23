@@ -45,7 +45,8 @@
                 <div v-show="output">
                     <p>Nama saya adalah {{ data.name }}</p>
                     <p>Umur saya masih {{ data.age }}</p>
-                    <p>Kota kelahiran saya adalah {{ data.city == 1 ? "Bandung" : data.city == 2 ? "Jakarta" : data.city == 3 ? "Yogyakarta" : data.city == 4 ? "Bali" : "Belum di pilih" }}
+                    <p>Kota kelahiran saya adalah {{ data.city == 1 ? "Bandung" : data.city == 2 ? "Jakarta" : data.city
+                        == 3 ? "Yogyakarta" : data.city == 4 ? "Bali" : "Belum di pilih" }}
                     </p>
                     <p v-if="data.gender == 1">
                         Saya berjenis kelamin Laki Laki
@@ -73,10 +74,14 @@
                         <td>{{index + 1}}</td>
                         <td>{{item.name}}</td>
                         <td>{{item.age}}</td>
-                        <td>{{item.city}}</td>
+                        <td>{{dataCity(item)}}</td>
                         <td>{{dataGender(item)}}</td>
                         <td>{{item.addres}}</td>
-                        <td>Tombol</td>
+                        <td>
+                            <button @click="detailData(item)" type="button">
+                                Detail
+                            </button>
+                        </td>
                     </tr>
                 </table>
 
@@ -86,6 +91,36 @@
                 <h5>
                     Peserta bernilai {{dataGanjilGenap}}
                 </h5>
+
+                <div class="card" v-show="showDetail" :class="data.gender == 1 ? 'bg-blue' : 'bg-pink' ">
+                    <h1 class="center" :style="data.gender == 1 ? 'color: blue;' : 'color: white;' ">
+                        {{ data.name }}
+                    </h1>
+                    <table>
+                        <tr>
+                            <td>Umur</td>
+                            <td>:</td>
+                            <td>{{ data.age }} Tahun</td>
+                        </tr>
+                        <tr>
+                            <td>Kota Kelahiran</td>
+                            <td>:</td>
+                            <td>{{ detailCityName }}</td>
+                        </tr>
+                        <tr>
+                            <td>Gender</td>
+                            <td>:</td>
+                            <td>{{ detailGenderText }}</td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>:</td>
+                            <td>{{ data.addres }}</td>
+                        </tr>
+                    </table>
+                    <br>
+                    <button type="button" @click="closeDetail">Close</button>
+                </div>
             </div>
         </div>
     </div>
@@ -119,6 +154,25 @@
             text-align: center;
             border-bottom: 1px solid grey;
         }
+
+        .card {
+            border: 2px solid grey;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 10px 30px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bg-blue {
+            background-color: lightblue;
+        }
+
+        .bg-pink {
+            background-color: lightpink;
+        }
     </style>
 
     <script>
@@ -139,6 +193,7 @@
                 const gender = ref("");
                 const addres = ref("");
                 const output = ref(false);
+                const showDetail = ref(false);
                 const dataArray = ref([
                     {
                         name: "Rafli Hendarsyah",
@@ -181,17 +236,49 @@
                     data.gender = "";
                     data.addres = "";
                 }
+                const detailData = (item) => {
+                    showDetail.value = true;
+                    data.name = item.name;
+                    data.age = item.age;
+                    data.city = item.city;
+                    data.gender = item.gender;
+                    data.addres = item.addres;
+                }
+
+                const detailCityName = computed(() => {
+                    // Logika ini sama persis dengan fungsi dataCity
+                    if (data.city == 1) return "Bandung";
+                    if (data.city == 2) return "Jakarta";
+                    if (data.city == 3) return "Yogyakarta";
+                    if (data.city == 4) return "Bali";
+                    return "undefined";
+                });
+
+                const detailGenderText = computed(() => {
+                    // Logika ini sama persis dengan fungsi dataGender
+                    if (data.gender == 1) return "Male";
+                    return "Female";
+                });
+
+                const closeDetail = () => {
+                    clearInput();
+                    showDetail.value = false;
+                }
 
                 const dataGanjilGenap = computed(() => {
-                    if (dataArray.value.length % 2 == 0){
+                    if (dataArray.value.length % 2 == 0) {
                         return "Genap";
-                    }else {
+                    } else {
                         return "Ganjil";
                     }
                 });
 
+                const dataCity = (item) => {
+                    return item.city == 1 ? "Bandung" : item.city == 2 ? "Jakarta" : item.city == 3 ? "Yogyakarta" : item.city == 4 ? "Bali" : 'undefined';
+                };
+
                 const dataGender = (item) => {
-                    if(item.gender == 1){
+                    if (item.gender == 1) {
                         return "Male";
                     } else {
                         return "Female";
@@ -204,7 +291,13 @@
                     onSubmit,
                     dataArray,
                     dataGanjilGenap,
+                    dataCity,
                     dataGender,
+                    detailData,
+                    closeDetail,
+                    showDetail,
+                    detailCityName,
+                    detailGenderText,
                 };
             },
         }).mount("#app");
